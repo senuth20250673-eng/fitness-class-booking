@@ -1,0 +1,122 @@
+[
+  {
+    "id": 1,
+    "name": "Morning Flow Yoga",
+    "instructor": "Nadeesha Perera",
+    "category": "Yoga",
+    "date": "2027-01-11",
+    "durationMinutes": 60,
+    "capacity": 20,
+    "description": "A gentle start to the day focusing on breathing, balance and flexibility. Suitable for all levels."
+  },
+  {
+    "id": 2,
+    "name": "HIIT Blast",
+    "instructor": "Kasun Fernando",
+    "category": "HIIT",
+    "date": "2027-01-12",
+    "durationMinutes": 30,
+    "capacity": 15,
+    "description": "Short bursts of intense exercise with brief rest periods. Bring water and a towel."
+  },
+  {
+    "id": 3,
+    "name": "Spin Express",
+    "instructor": "Dilini Jayasinghe",
+    "category": "Spin",
+    "date": "2027-01-13",
+    "durationMinutes": 45,
+    "capacity": 12,
+    "description": "An energetic indoor cycling session set to upbeat music. Bikes are provided."
+  },
+  {
+    "id": 4,
+    "name": "Core Pilates",
+    "instructor": "Tharushi Silva",
+    "category": "Pilates",
+    "date": "2027-01-14",
+    "durationMinutes": 50,
+    "capacity": 18,
+    "description": "Mat-based Pilates that strengthens the core and improves posture."
+  },
+  {
+    "id": 5,
+    "name": "Strength Foundations",
+    "instructor": "Ravindu Bandara",
+    "category": "Strength",
+    "date": "2027-01-15",
+    "durationMinutes": 60,
+    "capacity": 10,
+    "description": "Learn correct form for squats, deadlifts and presses in a small-group setting."
+  },
+  {
+    "id": 6,
+    "name": "Zumba Party",
+    "instructor": "Sachini Wickramasinghe",
+    "category": "Zumba",
+    "date": "2027-01-16",
+    "durationMinutes": 55,
+    "capacity": 25,
+    "description": "A fun dance workout mixing Latin and pop rhythms. No dance experience needed."
+  },
+  {
+    "id": 7,
+    "name": "Evening Yin Yoga",
+    "instructor": "Nadeesha Perera",
+    "category": "Yoga",
+    "date": "2027-01-18",
+    "durationMinutes": 75,
+    "capacity": 16,
+    "description": "Slow, deep stretches held for several minutes to release tension before sleep."
+  },
+  {
+    "id": 8,
+    "name": "Tabata Burn",
+    "instructor": "Kasun Fernando",
+    "category": "HIIT",
+    "date": "2027-01-19",
+    "durationMinutes": 25,
+    "capacity": 15,
+    "description": "Twenty seconds on, ten seconds off. A fast and demanding full-body session."
+  },
+  {
+    "id": 9,
+    "name": "Hill Climb Spin",
+    "instructor": "Dilini Jayasinghe",
+    "category": "Spin",
+    "date": "2027-01-20",
+    "durationMinutes": 45,
+    "capacity": 12,
+    "description": "A cycling class built around long climbs to build leg strength and endurance."
+  },
+  {
+    "id": 10,
+    "name": "Reformer Basics",
+    "instructor": "Tharushi Silva",
+    "category": "Pilates",
+    "date": "2027-01-21",
+    "durationMinutes": 50,
+    "capacity": 8,
+    "description": "An introduction to Pilates reformer machines with step-by-step guidance."
+  },
+  {
+    "id": 11,
+    "name": "Upper Body Power",
+    "instructor": "Ravindu Bandara",
+    "category": "Strength",
+    "date": "2027-01-22",
+    "durationMinutes": 60,
+    "capacity": 10,
+    "description": "Dumbbell and cable work targeting the chest, back, shoulders and arms."
+  },
+  {
+    "id": 12,
+    "name": "Zumba Gold",
+    "instructor": "Sachini Wickramasinghe",
+    "category": "Zumba",
+    "date": "2027-01-23",
+    "durationMinutes": 45,
+    "capacity": 20,
+    "description": "A lower-intensity Zumba class, great for beginners and older adults."
+  }
+]
