@@ -1,38 +1,31 @@
-import { useEffect, useState } from 'react';
-import { getAllClasses } from './services/classService';
-import type { FitnessClass } from './types/fitnessClass';
+import { HashRouter, Route, Routes } from 'react-router';
+import Layout from './components/Layout';
+import HomePage from './pages/HomePage';
+import ClassListPage from './pages/ClassListPage';
+import ClassDetailsPage from './pages/ClassDetailsPage';
+import LoginPage from './pages/LoginPage';
+import AddClassPage from './pages/AddClassPage';
+import EditClassPage from './pages/EditClassPage';
+import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
-  const [classes, setClasses] = useState<FitnessClass[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    getAllClasses()
-      .then((data) => setClasses(data))
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Something went wrong.');
-      })
-      .finally(() => setIsLoading(false));
-  }, []);
-
-  if (isLoading) return <p>Loading classes...</p>;
-  if (error) return <p role="alert">{error}</p>;
-  if (classes.length === 0) return <p>No classes found.</p>;
-
   return (
-    <main>
-      <h1>Fitness Classes ({classes.length})</h1>
-      <ul>
-        {classes.map((fitnessClass) => (
-          <li key={fitnessClass.id}>
-            {fitnessClass.name} – {fitnessClass.instructor}
-          </li>
-        ))}
-      </ul>
-    </main>
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+          <Route path="classes" element={<ClassListPage />} />
+          <Route path="classes/new" element={<AddClassPage />} />
+          <Route path="classes/:id" element={<ClassDetailsPage />} />
+          <Route path="classes/:id/edit" element={<EditClassPage />} />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   );
 }
 
 export default App;
+
 

@@ -1,7 +1,7 @@
 import type { FitnessClass } from '../types/fitnessClass';
 
 // The JSON path lives in ONE place only.
-// BASE_URL is '/' locally and '/fitness-class-booking/' on GitHub Pages.
+// BASE_URL comes from the base setting in vite.config.ts('/fitness-class-booking/').
 const CLASSES_URL = `${import.meta.env.BASE_URL}data/classes.json`;
 
 // Simulated network delay so loading states are visible.
