@@ -1,10 +1,6 @@
-import { useEffect, useState } from 'react';
-import { getAllClasses, getClassById } from '../services/classService';
+import { useEffect } from 'react';
+import { useClassStore } from '../store/classStore';
 import type { FitnessClass } from '../types/fitnessClass';
-
-function toErrorMessage(err: unknown): string {
-  return err instanceof Error ? err.message : 'Something went wrong.';
-}
 
 interface UseClassesResult {
   classes: FitnessClass[];
@@ -14,37 +10,27 @@ interface UseClassesResult {
 }
 
 export function useClasses(): UseClassesResult {
-  const [classes, setClasses] = useState<FitnessClass[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  const [reloadCount, setReloadCount] = useState<number>(0);
+  const classes = useClassStore((state) => state.classes);
+  const isLoading = useClassStore((state) => state.isLoading);
+  const error = useClassStore((state) => state.error);
+  const hasLoaded = useClassStore((state) => state.hasLoaded);
+  const loadClasses = useClassStore((state) => state.loadClasses);
 
+  // Load from the JSON file only the first time any page needs the data.
   useEffect(() => {
-    let ignore = false;
+    if (!hasLoaded) {
+      void loadClasses();
+    }
+  }, [hasLoaded, loadClasses]);
 
-    getAllClasses()
-      .then((data) => {
-        if (!ignore) setClasses(data);
-      })
-      .catch((err: unknown) => {
-        if (!ignore) setError(toErrorMessage(err));
-      })
-      .finally(() => {
-        if (!ignore) setIsLoading(false);
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [reloadCount]);
-
-  function reload() {
-    setIsLoading(true);
-    setError(null);
-    setReloadCount((count) => count + 1);
-  }
-
-  return { classes, isLoading, error, reload };
+  return {
+    classes,
+    // Treat "not loaded yet and no error" as loading, so pages never
+    // flash the empty state before the first request starts.
+    isLoading: isLoading || (!hasLoaded && !error),
+    error,
+    reload: () => void loadClasses(),
+  };
 }
 
 interface UseClassResult {
@@ -55,35 +41,8 @@ interface UseClassResult {
 }
 
 export function useClass(id: number): UseClassResult {
-  const [fitnessClass, setFitnessClass] = useState<FitnessClass | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  const [reloadCount, setReloadCount] = useState<number>(0);
-
-  useEffect(() => {
-    let ignore = false;
-
-    getClassById(id)
-      .then((data) => {
-        if (!ignore) setFitnessClass(data);
-      })
-      .catch((err: unknown) => {
-        if (!ignore) setError(toErrorMessage(err));
-      })
-      .finally(() => {
-        if (!ignore) setIsLoading(false);
-      });
-
-    return () => {
-      ignore = true;
-    };
-  }, [id, reloadCount]);
-
-  function reload() {
-    setIsLoading(true);
-    setError(null);
-    setReloadCount((count) => count + 1);
-  }
+  const { classes, isLoading, error, reload } = useClasses();
+  const fitnessClass = classes.find((item) => item.id === id) ?? null;
 
   return { fitnessClass, isLoading, error, reload };
 }

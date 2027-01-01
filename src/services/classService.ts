@@ -27,14 +27,3 @@ export async function getAllClasses(): Promise<FitnessClass[]> {
     throw new Error('Could not load classes: the data file is missing or invalid.');
   }
 }
-
-export async function getClassById(id: number): Promise<FitnessClass> {
-  const classes = await getAllClasses();
-  const found = classes.find((fitnessClass) => fitnessClass.id === id);
-
-  if (!found) {
-    throw new Error(`Class with id ${id} was not found.`);
-  }
-
-  return found;
-}

@@ -17,4 +17,4 @@ function ErrorMessage({ message, onRetry }: ErrorMessageProps) {
     );
 }
 
-export default ErrorMessage
+export default ErrorMessage;
