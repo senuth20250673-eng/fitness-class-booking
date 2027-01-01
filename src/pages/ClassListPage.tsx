@@ -1,38 +1,35 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { getAllClasses } from '../services/classService';
-import type { FitnessClass } from '../types/fitnessClass';
+import ClassCard from '../components/ClassCard';
+import EmptyState from '../components/EmptyState';
+import ErrorMessage from '../components/ErrorMessage';
+import LoadingSpinner from '../components/LoadingSpinner';
+import { useClasses } from '../hooks/useClasses';
 
 function ClassListPage() {
-  const [classes, setClasses] = useState<FitnessClass[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const { classes, isLoading, error, reload } = useClasses();
 
-  useEffect(() => {
-    getAllClasses()
-      .then((data) => setClasses(data))
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Something went wrong.');
-      })
-      .finally(() => setIsLoading(false));
-  }, []);
+  if (isLoading) return <LoadingSpinner message="Loading classes..." />;
 
-  if (isLoading) return <p>Loading classes...</p>;
-  if (error) return <p role="alert">{error}</p>;
-  if (classes.length === 0) return <p>No classes found.</p>;
+  if (error) return <ErrorMessage message={error} onRetry={reload} />;
+
+  if (classes.length === 0) {
+    return (
+      <EmptyState
+        title="No classes yet"
+        message="There are no fitness classes to show."
+        action={<Link to="/classes/new">Add the first class</Link>}
+      />
+    );
+  }
 
   return (
     <section>
       <h1>Fitness Classes ({classes.length})</h1>
-      <ul>
+      <div className="class-grid">
         {classes.map((fitnessClass) => (
-          <li key={fitnessClass.id}>
-            <Link to={`/classes/${fitnessClass.id}`}>{fitnessClass.name}</Link>
-            {' – '}
-            {fitnessClass.instructor}
-          </li>
+          <ClassCard key={fitnessClass.id} fitnessClass={fitnessClass} />
         ))}
-      </ul>
+      </div>
     </section>
   );
 }
